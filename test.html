@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="testLogin()">Test Login</button>
+<button onclick="testPengajuan()">Test Pengajuan</button>
+<button onclick="testGet()">Test Get</button>
+<script>
+async function testLogin() {
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({nip:'admin001'})
+  });
+  alert(JSON.stringify(await res.json()));
+}
+
+async function testPengajuan() {
+  const res = await fetch('/api/pengajuan', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      pegawai_id:1,
+      jenis_cuti:'TAHUNAN',
+      tanggal_mulai:'2024-12-01',
+      tanggal_selesai:'2024-12-05',
+      alasan:'Liburan'
+    })
+  });
+  alert(JSON.stringify(await res.json()));
+}
+
+async function testGet() {
+  const res = await fetch('/api/pengajuan/1');
+  alert(JSON.stringify(await res.json()));
+}
+</script>
+</body>
+</html>
